@@ -1,0 +1,81 @@
+# Mini-IDS Configuration
+# Adjust detection thresholds to reduce false positives
+
+capture:
+  # Maximum packets to buffer before processing
+  buffer_size: 1000
+  # Snapshot length (bytes per packet)
+  snap_len: 65535
+  # BPF filter (empty = capture all)
+  bpf_filter: ""
+
+detection:
+  port_scan:
+    # Number of distinct ports from same IP within window
+    threshold: 15
+    window_seconds: 60
+
+  syn_flood:
+    # SYN packets per second from same source
+    threshold: 100
+    window_seconds: 10
+
+  dos:
+    # Total packets per second from same source
+    threshold: 500
+    window_seconds: 10
+
+  brute_force:
+    # Connection attempts to auth ports within window
+    threshold: 10
+    window_seconds: 60
+    # Ports considered authentication services
+    ports: [22, 23, 3389, 3306, 5432, 1433, 21, 110, 143]
+
+  dns_tunnel:
+    # DNS query length threshold (bytes)
+    query_length_threshold: 50
+    # DNS queries per second from same source
+    queries_per_second: 20
+    window_seconds: 30
+
+  arp_spoof:
+    # Enable ARP spoofing detection
+    enabled: true
+
+  ping_sweep:
+    # ICMP echo requests from same source within window
+    threshold: 10
+    window_seconds: 10
+
+ml_engine:
+  # Enable anomaly detection with Isolation Forest
+  enabled: true
+  # Number of packets to collect before first training
+  training_threshold: 500
+  # Retrain every N packets
+  retrain_interval: 5000
+  # Contamination parameter (expected % of anomalies)
+  contamination: 0.05
+  # Number of estimators
+  n_estimators: 100
+  # Model save path
+  model_path: "models/isolation_forest.pkl"
+
+alerts:
+  # Minimum severity to display: low, medium, high, critical
+  min_severity: low
+  # Deduplication window (seconds) - suppress identical alerts
+  dedup_window: 30
+  # Export format: csv, json, both
+  export_format: both
+  # Export directory
+  export_dir: "logs"
+
+dashboard:
+  # Refresh interval in seconds
+  refresh_interval: 1.0
+  # Maximum alerts to display
+  max_alerts_display: 50
+  # Show ML anomaly scores
+  show_ml_scores: true

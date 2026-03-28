@@ -7,6 +7,13 @@ build/
 *.egg
 .venv/
 venv/
+env/
 .env
 *.log
 .pytest_cache/
+models/*.pkl
+logs/*.csv
+logs/*.json
+data/*.pcap
+*.pcapng
+.DS_Store
